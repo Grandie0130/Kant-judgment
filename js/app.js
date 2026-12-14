@@ -22,12 +22,11 @@ const rb = s => esc(s ?? '').replace(/\{([^|}]+)\|([^}]+)\}/g, (_, k, r) => st()
 const termName = x => cLang() === 'en' ? x.en : x.ja;
 
 function applyTheme() {
-  const th = st().settings.theme;
-  const dark = th === 'sublime' || (th === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  // 明暗はブラウザ（端末）の設定に従う。Samsung Internet などは強制的に暗くするため、手動切替は設けない
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.dataset.theme = dark ? 'sublime' : 'beauty';
   document.documentElement.lang = { ja: 'ja', en: 'en', zh: 'zh-Hant' }[uiLang()];
   $('meta[name=theme-color]').content = dark ? '#0E0E10' : '#F2EEE3';
-  // 「only」でブラウザの自動ダーク化（Samsung Internet 等）を無効化し、自前の配色を使わせる
   $('meta[name=color-scheme]').content = dark ? 'only dark' : 'only light';
 }
 const isDark = () => document.documentElement.dataset.theme === 'sublime';
@@ -464,7 +463,6 @@ function renderSettings() {
     h('header', { class: 'page-head' }, h('h1', {}, tt.settingsTitle)),
     h('section', { class: 'settings' },
       h('div', { class: 'row' }, h('span', {}, tt.language), seg(tt.language, [['ja', '日本語'], ['en', 'English']], s.settings.lang, v => { S.setSetting('lang', v); route(); })),
-      h('div', { class: 'row' }, h('span', {}, tt.theme), seg(tt.theme, [['auto', tt.themeAuto], ['beauty', tt.themeBeauty], ['sublime', tt.themeSublime]], s.settings.theme, v => { S.setSetting('theme', v); route(); })),
       toggle(tt.ruby, 'ruby'), toggle(tt.sound, 'sound'), toggle(tt.haptics, 'haptics'),
       h('h2', { class: 'h-sec' }, tt.data),
       h('div', { class: 'data-actions' },
