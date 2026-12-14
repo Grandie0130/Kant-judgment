@@ -27,6 +27,8 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? 'sublime' : 'beauty';
   document.documentElement.lang = { ja: 'ja', en: 'en', zh: 'zh-Hant' }[uiLang()];
   $('meta[name=theme-color]').content = dark ? '#0E0E10' : '#F2EEE3';
+  // 「only」でブラウザの自動ダーク化（Samsung Internet 等）を無効化し、自前の配色を使わせる
+  $('meta[name=color-scheme]').content = dark ? 'only dark' : 'only light';
 }
 const isDark = () => document.documentElement.dataset.theme === 'sublime';
 
