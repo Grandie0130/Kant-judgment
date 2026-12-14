@@ -263,7 +263,8 @@ body[data-route="session"] .view { padding-bottom: 40px; }
 .room.open { background: var(--card); }
 .room.open .room-title { font-size: clamp(.82rem, 3.6vw, .95rem); }
 .room.open:active { transform: scale(.98); }
-.room.wing-sublime { background: #0E0E10; color: #8a8a8a; }
+.room.wing-sublime { background: #0E0E10; color: #E9E2CF; }
+.room.wing-sublime .room-meta { color: rgba(233, 226, 207, .62); }
 .room.wing-art { background: color-mix(in srgb, var(--vermilion) 7%, transparent); }
 .room.wing-garden { background: color-mix(in srgb, #4E7A5B 12%, transparent); border-radius: 0 0 40% 40% / 0 0 18% 18%; }
 .room.wing-prologue { background: repeating-linear-gradient(45deg, var(--hair) 0 1px, transparent 1px 7px); }

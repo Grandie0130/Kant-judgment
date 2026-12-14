@@ -21,8 +21,8 @@ Karsten Harries のイェール大学講義録 *Kant, Critique of Judgment: Semi
 - PWA：ホーム画面に追加、オフライン動作
 - 言語：日本語（既定）／English。中文は「設定 → 学習サポート」の奥にのみ。ヒント第3段階で XP を消費して表示、5回中文なしで正解した術語は「卒業」して非表示に。
 
-## 公開範囲（v1）
-第3〜5講（序論、美の分析論＝経験論批判・合理論批判）。第6講以降は「準備中」。
+## 公開範囲（v2）
+全13講・213問・術語81語。序章（第1〜2講）／美（第3〜5講）／崇高（第6講）／芸術（第7〜10講）／目的論の庭（第11〜13講）の五つの翼。
 
 ## 著作権について
 要約・解説・問題はすべて独自に書き下ろしたもの。引用は短い抜粋のみ（カントの英訳は Pluhar 訳, Hackett 1987。Harries の講義録経由）。講義録の全文は転載せず、原典 PDF へリンクしている。
@@ -32,4 +32,4 @@ Karsten Harries のイェール大学講義録 *Kant, Critique of Judgment: Semi
 ```
 python3 -m http.server 8000
 ```
-内容データ：`js/lectures.js`（講義・節）、`js/questions.js`（問題）、`js/terms.js`（術語）。
+内容データ：`js/lectures.js`（講義・節）、`js/questions.js`（問題）、`js/terms.js`（術語）。第1・2講と第6〜13講は `js/lec/lXX.js`（講義・術語・問題を1ファイルに）にあり、`js/lec/index.js` で読み込む。

@@ -3,7 +3,9 @@
 // zh: 繁體中文（母語サポート時のみ表示）
 // def: 一行定義（ja は母語話者向け、easy はやさしい日本語）
 
-export const TERMS = [
+import { EXTRA } from './lec/index.js';
+
+const BASE_TERMS = [
   { id: 'urteilskraft', de: 'Urteilskraft', en: 'judgment', ja: '判断力', kana: 'はんだんりょく', zh: '判斷力',
     def: { ja: '特殊を普遍のもとに含まれるものとして考える能力。悟性と理性のあいだを媒介する。', en: 'The ability to think the particular as contained under the universal; it mediates between understanding and reason.', easy: '一つ一つのものを、ルールや概念とむすびつけて考える力。' } },
   { id: 'bestimmend', de: 'bestimmende Urteilskraft', en: 'determinative judgment', ja: '規定的判断力', kana: 'きていてきはんだんりょく', zh: '規定性判斷力', alt: '規定する判断力',
@@ -73,5 +75,7 @@ export const TERMS = [
   { id: 'begehrung', de: 'Begehrungsvermögen', en: 'power of desire', ja: '欲求能力', kana: 'よっきゅうのうりょく', zh: '欲求能力',
     def: { ja: '表象によってその対象を実現しようとする能力。理性がこれに先天的原理を与える。', en: 'The power to bring about objects through presentations; reason supplies its a priori principle.', easy: 'なにかを「したい」「手に入れたい」と思う心のはたらき。' } },
 ];
+
+export const TERMS = [...BASE_TERMS, ...EXTRA.flatMap(x => x.terms || [])];
 
 export const TERM_BY_ID = Object.fromEntries(TERMS.map(t => [t.id, t]));

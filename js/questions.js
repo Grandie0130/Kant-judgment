@@ -2,9 +2,11 @@
 // type: choice | sort | cloze | order | pairs
 // ref はページ参照（Harries の講義録 PDF の頁）。
 
+import { EXTRA } from './lec/index.js';
+
 const L = (ja, en) => ({ ja, en });
 
-export const QUESTIONS = [
+const BASE_QUESTIONS = [
   // ───────── 第3講 ─────────
   { id: 'q3-01', lec: 'l3', sec: 'l3s1', type: 'choice', terms: ['analogon', 'geschmack'],
     q: L('1781年の『純粋理性批判』初版で、カントは美の判定を理性の原理のもとにもたらそうとするバウムガルテンの試みをどう評したか。', 'In the 1781 Critique of Pure Reason, how did Kant describe Baumgarten’s attempt to bring the judging of beauty under principles of reason?'),
@@ -281,5 +283,10 @@ export const QUESTIONS = [
     ex: L('Harries はこの注を造形芸術にも適用できると示唆する。第三契機の後半で、カントはヴィンケルマンの近くへ戻っていく。', 'Harries suggests the note applies to the visual arts too; Kant here drifts back toward Winckelmann.'),
     ref: 'Pluhar 79 · Harries p.78' },
 ];
+
+const LEC_NO = id => parseInt(id.slice(1), 10);
+// 講義番号順（新しい問いは若い講から出題される）
+export const QUESTIONS = [...BASE_QUESTIONS, ...EXTRA.flatMap(x => x.questions || [])]
+  .map((q, i) => ({ q, i })).sort((a, b) => LEC_NO(a.q.lec) - LEC_NO(b.q.lec) || a.i - b.i).map(x => x.q);
 
 export const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));

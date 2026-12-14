@@ -2,9 +2,11 @@
 // 要約は本サイト独自の書き下ろし。引用は短い抜粋のみ（Pluhar 訳, Hackett 1987, Harries 講義録経由）。
 // {漢字|かな} はルビ記法。
 
+import { EXTRA } from './lec/index.js';
+
 export const SOURCE_URL = 'https://bpb-us-w2.wpmucdn.com/campuspress.yale.edu/dist/8/1250/files/2012/09/Kant-Critiq-2fsvot9.pdf';
 
-export const LECTURES = [
+const BASE_LECTURES = [
   { id: 'l1', no: 1, open: false, wing: 'prologue', title: { ja: '序論 ― 芸術・近代・世界像', en: 'Introduction' }, pages: '3–16' },
   { id: 'l2', no: 2, open: false, wing: 'prologue', title: { ja: 'バウムガルテンと美学の誕生', en: 'Baumgarten and the Birth of Aesthetics' }, pages: '17–31' },
 
@@ -118,6 +120,9 @@ export const LECTURES = [
   { id: 'l12', no: 12, open: false, wing: 'garden', title: { ja: '目的論的判断力の弁証論', en: 'Dialectic of Teleological Judgment' }, pages: '172–188' },
   { id: 'l13', no: 13, open: false, wing: 'garden', title: { ja: '科学と神学のあいだの目的論', en: 'Teleology Between Science and Theology' }, pages: '189–203' },
 ];
+
+// 第1・2・6〜13講は js/lec/ の各ファイルで定義し、ここで差し替える
+export const LECTURES = BASE_LECTURES.map(l => EXTRA.find(x => x.lecture.id === l.id)?.lecture ?? l);
 
 export const LECTURE_BY_ID = Object.fromEntries(LECTURES.map(l => [l.id, l]));
 export const SECTION_BY_ID = Object.fromEntries(LECTURES.flatMap(l => (l.sections || []).map(s => [s.id, { ...s, lec: l.id }])));
