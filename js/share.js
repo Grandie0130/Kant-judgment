@@ -97,14 +97,19 @@ export async function buildShareCard(d) {
   return c;
 }
 
-export async function shareCanvas(canvas, text, filename = 'kant-today.png') {
-  const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-  const file = new File([blob], filename, { type: 'image/png' });
+// iOS Safari はタップ直後（ユーザー操作中）に share() を呼ばないと拒否するため、
+// 画像ファイルは事前に用意し、タップ時は同期的に share() を呼ぶ。
+export function prepareFile(canvas, filename = 'kant-today.png') {
+  return new Promise(r => canvas.toBlob(b => r(new File([b], filename, { type: 'image/png' })), 'image/png'));
+}
+
+export async function shareFile(file, text) {
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], text }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'aborted'; }
+    try { await navigator.share({ files: [file], text }); return 'shared'; }
+    catch (e) { if (e.name === 'AbortError') return 'aborted'; }
   }
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
   return 'downloaded';
 }

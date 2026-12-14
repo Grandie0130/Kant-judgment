@@ -39,6 +39,7 @@ export function runQuestion(root, q, env) {
     let hintTier = 0, usedZh = false, judged = false;
     root.innerHTML = '';
     root.className = 'q q-' + q.type;
+    root.dataset.qid = q.id;
 
     const lec = LECTURE_BY_ID[q.lec];
     const meta = h('div', { class: 'q-meta' },
@@ -156,6 +157,7 @@ export function runQuestion(root, q, env) {
       function pick(i) {
         if (judged) return;
         card.classList.add('fly-' + dirs[i]);
+        setTimeout(() => { card.classList.remove('fly-' + dirs[i]); card.classList.add('settled', i === q.answer ? 'right' : 'picked-wrong'); }, 420);
         btns.querySelectorAll('.bin').forEach((x, k) => { x.disabled = true; if (k === q.answer) x.classList.add('right'); else if (k === i) x.classList.add('picked-wrong'); });
         judge(i === q.answer, binLabel(bins[q.answer]));
       }

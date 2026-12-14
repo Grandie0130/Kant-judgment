@@ -5,7 +5,7 @@ import { QUESTIONS, Q_BY_ID } from './questions.js';
 import * as S from './store.js';
 import { runQuestion, makeMatch, shuffle, h } from './games.js';
 import { artCanvas, rng } from './art.js';
-import { buildShareCard, shareCanvas } from './share.js';
+import { buildShareCard, prepareFile, shareFile } from './share.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
@@ -76,7 +76,7 @@ function renderNav(active) {
 
 // ── ルーター ──
 const routes = {
-  today: renderToday, museum: renderMuseum, lecture: renderLecture, read: renderSection,
+  today: renderToday, done: renderToday, museum: renderMuseum, lecture: renderLecture, read: renderSection,
   terms: renderTerms, gallery: renderGallery, settings: renderSettings, session: renderSession,
 };
 function route() {
@@ -212,7 +212,7 @@ async function renderSession(secId) {
       openSection: id => openSheet(id),
     });
     bar.children[i].className = res.correct ? 'ok' : 'ng';
-    if (res.correct) { correct++; addXp(10); if (res.hint <= 1) { nohint++; S.bumpNohint(); } } else addXp(2);
+    if (res.correct) { correct++; addXp(10); if (res.hint === 0) { nohint++; S.bumpNohint(); } } else addXp(2);
     if (q.id !== 'match') S.recordAnswer(q.id, res.correct);
     newArt.push(...S.recordTerms(q.terms || [], res.correct, res.usedZh));
   }
@@ -226,6 +226,7 @@ function renderResult({ items, correct, gained, newArt, usedFreeze }) {
   view.innerHTML = '';
   window.scrollTo(0, 0);
   document.body.dataset.route = 'result';
+  history.replaceState(null, '', '#/done'); // 再読み込みで新セッションが始まらないように
   $('#nav').hidden = false;
   renderNav('today');
   const L = S.levelInfo();
@@ -278,11 +279,13 @@ function renderResult({ items, correct, gained, newArt, usedFreeze }) {
 
 function openShareModal(canvas) {
   const tt = t();
+  let file = null;
+  prepareFile(canvas).then(f => { file = f; });
   const img = h('img', { src: canvas.toDataURL('image/png'), alt: tt.shareText });
   const m = h('div', { class: 'modal', onclick: e => { if (e.target === m) m.remove(); } },
     h('div', { class: 'modal-body' }, img,
       h('div', { class: 'modal-actions' },
-        h('button', { class: 'btn btn-primary', onclick: () => shareCanvas(canvas, `${tt.shareText} #判断力批判 #Kant`) }, tt.resultShare),
+        h('button', { class: 'btn btn-primary', onclick: () => { if (file) shareFile(file, `${tt.shareText} #判断力批判 #Kant`); } }, tt.resultShare),
         h('button', { class: 'btn', onclick: () => m.remove() }, '×'))));
   document.body.append(m);
 }
